@@ -1,0 +1,44 @@
+{
+  "video_script": [
+    {"goto": "/", "wait_ms": 2600, "caption": "Deploy Doctor — AI copilot for CI/CD"},
+    {"scroll": 500, "wait_ms": 1400, "caption": "How it works: Detect, Diagnose, Fix"},
+    {"click": "a:has-text('Launch Dashboard')", "wait_ms": 2600, "caption": "Jump into the dashboard"},
+    {"hover": "a[href^='/runs/']", "wait_ms": 1400, "caption": "Live feed of CI/CD runs"},
+    {"click": "button[aria-label='Inject Failure']", "wait_ms": 1000, "caption": "Simulate a real failure"},
+    {"click": "div[role='menuitem']:has-text('Docker build OOM')", "wait_ms": 5200, "caption": "Detect → diagnose → fix — all live"},
+    {"click": "a[href^='/runs/']", "wait_ms": 2200, "caption": "Open the run to see the AI diagnosis"},
+    {"click": "button[role='tab']:has-text('Diagnosis')", "wait_ms": 2200, "caption": "Reasoning trace + confidence score"},
+    {"click": "button[role='tab']:has-text('Fix PR')", "wait_ms": 2000, "caption": "Unified-diff patch, ready to merge"},
+    {"click": "button:has-text('Simulate Re-run')", "wait_ms": 3200, "caption": "Red build turns green"},
+    {"goto": "/analytics", "wait_ms": 2600, "caption": "Team-level build-health analytics"}
+  ],
+  "screenshot_shots": [
+    {"path": "/", "description": "Hero landing with live mini demo and feature grid", "wait_ms": 2600},
+    {"path": "/dashboard", "description": "Main dashboard with repo sidebar, live run feed, Slack panel, KPI strip", "wait_ms": 2200},
+    {"path": "/analytics", "description": "Analytics: failures-by-category, flakiest tests, MTTF on-vs-off", "wait_ms": 2200},
+    {"path": "/settings", "description": "Settings: auto-merge policy, confidence slider, danger zone", "wait_ms": 1600}
+  ],
+  "submission": {
+    "inspiration": "We built Deploy Doctor because we've each personally lost entire afternoons staring at CI logs, trying to tell whether a build was broken by a real bug, a flaky test, or a peer-dependency bump. The red-to-green loop is one of the most repetitive, thankless tasks in modern engineering, and it almost always follows the same template: scroll the log, recognize the pattern, paste a one-line fix, reopen the PR. That gap felt like the perfect place for an AI copilot.",
+    "what_it_does": "Deploy Doctor is an AI copilot for CI/CD. It watches every GitHub Actions run, and the instant a build fails it reads the logs, correlates them with a repo-level memory of past failures, classifies the root cause (flaky test, dependency, config/YAML, infra, lint/type, build), and generates a ready-to-merge unified-diff patch — plus a human-readable reasoning trace and a confidence score. A live dashboard, Slack-style notifications, and a one-click 'Simulate Re-run' close the loop from red to green in seconds.",
+    "how_we_built_it": "We built it on Next.js 14 (App Router) + TypeScript, with Tailwind and shadcn-style Radix primitives for the UI, Framer Motion for the micro-animations, and Recharts for analytics. Persistence is SQLite via better-sqlite3, queries are hand-written. The diagnosis engine is a rule-based mock-LLM that pattern-matches log fingerprints against a scenario library and boosts confidence from repo memory (a tiny RAG-lite lookup by signature hash). Real-time updates across every view use Server-Sent Events through an in-memory pub/sub. The whole thing runs fully offline in Docker with zero API keys.",
+    "challenges": "Two hard problems: making the demo feel real, and keeping the engine honest. For realism we hand-crafted seven full scenarios with authentic Jest/npm/Docker/YAML/TS/Python logs, matching patches, and step-by-step reasoning traces that reference specific log lines — so every inject produces a plausible, category-distinct diagnosis. For honesty we kept the LLM interface OpenAI-compatible but gated it behind a rule-based layer, so nothing is hallucinated: every claim in the reasoning trace is backed by a concrete log pattern or a signature match.",
+    "accomplishments": "We're proud that the red-to-green loop actually works end-to-end: click Inject Failure, watch SSE push a new run into the feed, watch it auto-diagnose, open a real-looking PR, and replay the pipeline turning green with a progress bar — all in under 15 seconds, with no API keys. We're also proud of the polish: the landing page, the pulsing failed cards, the Slack drawer, the MTTF on-vs-off chart, and the fact that it boots in Docker with one command and already looks populated.",
+    "what_we_learned": "We learned how much product value hides in framing a known thing nicely. The individual ingredients (log parsing, category heuristics, diff generation) are unglamorous — the leverage came from the loop: showing a reasoning trace, a confidence bar, a patch preview, and a simulated re-run together, in the developer's existing workflow. We also got much better at using SSE with Next.js App Router, and at designing a scenario library that's rich enough to feel real without being brittle.",
+    "whats_next": "1) Swap the rule-based engine for a real LLM behind the existing OpenAI-compatible interface. 2) Real embeddings for repo memory, so similar-failure lookup works across semantically-similar (not just identical) errors. 3) True GitHub App integration with branch-scoped fix commits. 4) Real Slack + Linear integrations for the notification feed. 5) A golden dataset of anonymized failures to benchmark diagnosis accuracy over time.",
+    "built_with": [
+      "next.js-14",
+      "typescript",
+      "tailwindcss",
+      "radix-ui",
+      "framer-motion",
+      "recharts",
+      "lucide-react",
+      "better-sqlite3",
+      "zod",
+      "server-sent-events",
+      "docker"
+    ],
+    "category_hint": "AI + Serverless DevOps"
+  }
+}

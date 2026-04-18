@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 222 47% 5%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 222 47% 5%;
+
+    --destructive: 350 89% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.3);
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .bg-radial-emerald {
+    background-image: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.18), transparent 50%),
+      radial-gradient(circle at 80% 10%, rgba(244, 63, 94, 0.12), transparent 55%),
+      radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.10), transparent 55%);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  .glow-emerald {
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25), 0 10px 30px -10px rgba(16, 185, 129, 0.35);
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #34d399 0%, #a7f3d0 50%, #34d399 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.log-line[data-highlight='true'] {
+  background: rgba(244, 63, 94, 0.12);
+  border-left: 2px solid rgb(244, 63, 94);
+}
+
+.diff-line-add { background: rgba(16, 185, 129, 0.12); }
+.diff-line-del { background: rgba(244, 63, 94, 0.12); }
+.diff-line-hunk { color: rgb(148, 163, 184); background: rgba(148, 163, 184, 0.08); }
